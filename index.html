@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Hangman Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Mouse+Memoirs&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main class="app-container">
+    <!-- Main Menu Screen -->
+    <section id="menu-screen" class="screen active" aria-labelledby="game-title">
+      <div class="menu-card">
+        <div class="logo-wrapper">
+          <span class="logo-top">THE</span>
+          <h1 id="game-title" class="logo-main">Hangman</h1>
+          <span class="logo-bottom">GAME</span>
+        </div>
+
+        <button id="play-btn" class="play-btn" aria-label="Play Game">
+          <svg viewBox="0 0 64 64" width="52" height="52" aria-hidden="true">
+            <path d="M22 14 L52 32 L22 50 Z" fill="#ffffff" />
+          </svg>
+        </button>
+
+        <button id="how-to-play-btn" class="btn btn-primary">HOW TO PLAY</button>
+      </div>
+    </section>
+
+    <!-- How to Play Screen -->
+    <section id="instructions-screen" class="screen" aria-labelledby="instructions-heading">
+      <header class="top-bar">
+        <button id="back-from-instructions" class="circle-btn" aria-label="Back to Main Menu">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 12H5M12 19l-7-7 7-7" />
+          </svg>
+        </button>
+        <h2 id="instructions-heading" class="gradient-heading">How to Play</h2>
+        <div class="spacer" aria-hidden="true"></div>
+      </header>
+
+      <div class="instructions-grid">
+        <article class="instruction-card">
+          <span class="step-number">01</span>
+          <div class="instruction-body">
+            <h3>CHOOSE A CATEGORY</h3>
+            <p>First, choose a word category, like animals or movies. The computer then randomly selects a secret word from that topic and shows you blanks for each letter of the word.</p>
+          </div>
+        </article>
+
+        <article class="instruction-card">
+          <span class="step-number">02</span>
+          <div class="instruction-body">
+            <h3>GUESS LETTERS</h3>
+            <p>Take turns guessing letters. The computer fills in the relevant blank spaces if your guess is correct. If it's wrong, you lose some health, which empties after eight incorrect guesses.</p>
+          </div>
+        </article>
+
+        <article class="instruction-card">
+          <span class="step-number">03</span>
+          <div class="instruction-body">
+            <h3>WIN OR LOSE</h3>
+            <p>You win by guessing all the letters in the word before your health runs out. If the health bar empties before you guess the word, you lose.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Pick a Category Screen -->
+    <section id="category-screen" class="screen" aria-labelledby="category-heading">
+      <header class="top-bar">
+        <button id="back-from-category" class="circle-btn" aria-label="Back to Main Menu">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 12H5M12 19l-7-7 7-7" />
+          </svg>
+        </button>
+        <h2 id="category-heading" class="gradient-heading">Pick a Category</h2>
+        <div class="spacer" aria-hidden="true"></div>
+      </header>
+
+      <div id="category-grid" class="category-grid" role="list">
+        <!-- Populated dynamically from data.js -->
+      </div>
+    </section>
+
+    <!-- Gameplay Screen -->
+    <section id="game-screen" class="screen" aria-labelledby="current-category">
+      <header class="game-header">
+        <div class="header-left">
+          <button id="menu-toggle-btn" class="circle-btn" aria-label="Pause Game">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="17" x2="20" y2="17" />
+            </svg>
+          </button>
+          <h2 id="current-category" class="category-title">Countries</h2>
+        </div>
+
+        <div class="health-container" aria-label="Remaining Health">
+          <div class="health-bar-bg">
+            <div id="health-bar-fill" class="health-bar-fill"></div>
+          </div>
+          <svg class="heart-icon" viewBox="0 0 24 24" width="32" height="32" aria-hidden="true">
+            <defs>
+              <linearGradient id="heartGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#fe71fe" />
+                <stop offset="100%" stop-color="#7199ff" />
+              </linearGradient>
+            </defs>
+            <path fill="url(#heartGrad)" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+        </div>
+      </header>
+
+      <div id="word-display" class="word-display" aria-live="polite">
+        <!-- Word tiles rendered dynamically -->
+      </div>
+
+      <div id="keyboard" class="keyboard" role="group" aria-label="On-screen keyboard">
+        <!-- Keys A-Z rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- Modal Overlay (Paused / You Win / You Lose) -->
+    <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-card">
+        <h2 id="modal-title" class="gradient-heading modal-title">Paused</h2>
+        <div class="modal-actions">
+          <button id="modal-continue-btn" class="btn btn-primary">CONTINUE</button>
+          <button id="modal-new-category-btn" class="btn btn-primary">NEW CATEGORY</button>
+          <button id="modal-quit-btn" class="btn btn-secondary">QUIT GAME</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
